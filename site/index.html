@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Gavo: free map of the world's AI data centres and their electricity use</title>
+<meta name="description" content="Free interactive map of AI data centres worldwide, running and planned: size, operator, electricity use, power source and demand scenarios to 2050. Sources checked daily.">
+<link rel="canonical" href="https://eddiektech.github.io/Gavo/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2bd8'/%3E%3Cpath d='M7 13h18v11H7z' fill='%23fff'/%3E%3Cpath d='M10 9h3v3h-3zM15 9h3v3h-3zM20 9h3v3h-3z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Gavo: the world's AI data centres, mapped"><meta property="og:description" content="Free interactive map of AI data centres worldwide, running and planned: size, operator, electricity use, power source and demand scenarios to 2050. Sources checked daily."><meta property="og:url" content="https://eddiektech.github.io/Gavo/"><meta property="og:image" content="https://eddiektech.github.io/Gavo/share.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Gavo: AI data centres worldwide","description":"Free interactive map of AI data centres worldwide, running and planned: size, operator, electricity use, power source and demand scenarios to 2050. Sources checked daily.","url":"https://eddiektech.github.io/Gavo/","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Person","name":"Eddiektech","url":"https://github.com/Eddiektech"},"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://eddiektech.github.io/Gavo/data/gavo-ai-data-centres.csv"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mut:light-dark(#5d5f6b,#a3a6b8);--line:light-dark(#dcdee6,#2b2e42);--soft:light-dark(#f1f2f6,#171927);--land:light-dark(#e7e9ef,#2f3554);--edge:light-dark(#fff,#0d0e18);
+--op:light-dark(#1d2bd8,#6f7dff);--uc:light-dark(#f47230,#e76624);--pl:light-dark(#00a184,#00a888);--un:light-dark(#8088a6,#737b9c);--on:light-dark(#fff,#0d0e18);--sea:light-dark(#f6f7fa,#121424);--mine:light-dark(#b8127c,#f07ab8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:32px}h3{font-size:21px}p{margin:0;max-width:70ch}a{color:var(--op)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--op);outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:14px}.num{font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px}.btn:hover{border-color:var(--ink)}.btn[aria-pressed=true],.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:start;font-weight:600;color:var(--mut)}th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.r,th.r{text-align:end}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;padding:16px 20px 0;border-bottom:1px solid var(--line)}
+header h1{font-size:34px;padding-bottom:12px}header p{flex:1 1 300px;padding-bottom:12px}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{flex:none;color:var(--mut);text-decoration:none;padding:12px 12px 13px;border-bottom:3px solid transparent;font-weight:500}nav a[aria-current=page]{color:var(--ink);border-color:var(--op)}
+</style>
+<header><h1>Gavo</h1><p class="sm mut" id="tag">Data centres built for AI, what each one draws, and what demand could look like by 2050.</p><p class="sm" style="flex:0 0 auto"><a href="#updates" id="fresh">Updates</a></p>
+<nav aria-label="Views"><a href="#map">Map</a><a href="#demand">Demand to 2050</a><a href="#sites">Site list</a><a href="#iea">Compared with the IEA</a><a href="#updates">What’s new</a></nav></header>
+
+<style>
+#work{display:grid;grid-template-columns:270px minmax(0,1fr)}
+#rail{border-inline-end:1px solid var(--line);padding:14px 16px 24px}#rail>*:not(summary){margin-bottom:18px}
+#rail>summary{display:none}fieldset{border:0;padding:0;margin:0}legend,.lab{font-size:14px;font-weight:600;padding:0;margin-bottom:6px;display:block}
+.txt{width:100%;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 11px}
+.chk{display:flex;gap:9px;align-items:center;min-height:30px;font-size:14px;cursor:pointer}.chk input{width:17px;height:17px;accent-color:var(--op);margin:0;flex:none}.chk span:last-child{margin-inline-start:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}.ring{background:none!important;border:2.5px solid var(--pl)}
+.pick{position:relative}.pop{position:absolute;z-index:9;inset-inline:0;top:100%;background:var(--bg);border:1px solid var(--ink);border-radius:6px;max-height:300px;overflow:auto;padding:4px 11px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tags:empty{display:none}.tag{border:0;border-radius:5px;background:var(--soft);font-size:14px;padding:5px 9px;text-align:start}.tag::after{content:" ×";color:var(--mut)}
+#mapv{display:grid;grid-template-columns:minmax(0,1fr) 310px}
+#stage{position:relative;height:min(66vh,640px);min-height:400px;background:var(--bg);overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#tools{position:absolute;inset-block-start:10px;inset-inline:10px;display:flex;gap:6px;justify-content:space-between;pointer-events:none}#tools>*{pointer-events:auto}#zoom{display:flex;gap:4px}#zoom .btn{width:44px;padding:0;font-size:20px}
+#tools{flex-wrap:wrap}#tools .g{display:flex;gap:4px;flex-wrap:wrap}#tools .btn{min-height:40px;font-size:14px;padding:0 11px}#zoom .btn{font-size:20px!important}
+#tour{position:absolute;inset-block-end:12px;inset-inline-start:12px;width:min(370px,calc(100% - 24px));background:var(--bg);border:1px solid var(--ink);border-radius:8px;padding:14px 16px;display:grid;gap:9px;z-index:6}
+#clr{position:absolute;inset-block-end:12px;inset-inline-end:12px;z-index:4;font-size:14px}
+#hist{grid-column:3;display:flex;gap:2px;height:50px;align-items:stretch}#hist button{flex:1;border:0;background:none;padding:0;display:flex;align-items:end}#hist i{display:block;width:100%;background:var(--un);border-radius:2px 2px 0 0;opacity:.55}#hist button:hover i{opacity:1}#hist .on i{background:var(--op);opacity:1}
+#what{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;padding:12px 16px 14px;border-top:1px solid var(--line);font-size:14px}#what h3,#what p{grid-column:1/-1}#cmp{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:6px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:5px;max-width:270px;z-index:5}
+#key{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 16px;font-size:14px;color:var(--mut)}#key span{display:inline-flex;gap:6px;align-items:center}
+#time{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 16px 14px;border-top:1px solid var(--line)}#time output{font:600 34px/1 Spectral,serif;width:2.3em}input[type=range]{width:100%;accent-color:var(--op);min-height:32px}
+#ticks{grid-column:3;display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}#tnote{grid-column:1/-1}
+#side{border-inline-start:1px solid var(--line);padding:16px;display:grid;gap:16px;align-content:start}
+#kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}#kpi div{padding:12px 16px;border-inline-end:1px solid var(--line)}#kpi div:last-child{border:0}#kpi b{display:block;font:600 28px/1.1 Spectral,serif}#kpi small{font-size:14px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;font-size:14px;margin-bottom:8px;width:100%;background:none;border:0;padding:0;text-align:start}.bar i{grid-column:1/-1;height:8px;background:var(--soft);border-radius:2px;overflow:hidden;display:flex;gap:2px}.bar i u{display:block;background:var(--op);border-radius:0 3px 3px 0}
+button.bar:hover span:first-child{text-decoration:underline}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0;font-size:14px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:1120px){#mapv{grid-template-columns:minmax(0,1fr)}#side{border:0;border-top:1px solid var(--line);max-height:none}}
+@media(max-width:820px){#work{grid-template-columns:minmax(0,1fr)}#rail{border:0;border-bottom:1px solid var(--line);padding-block:0 14px}#rail>summary{display:flex;align-items:center;min-height:48px;font-weight:600;cursor:pointer;justify-content:space-between}#rail>summary::after{content:'Show';color:var(--op)}#rail[open]>summary::after{content:'Hide'}#rail:not([open]){padding-bottom:0}#stage{height:54vh;min-height:390px}#tools{flex-wrap:nowrap;overflow-x:auto;inset-inline:0;padding-inline:10px}#tools .g{flex-wrap:nowrap}#tools .btn{flex:none}#zoom{display:none}#ticks span:nth-child(even){display:none}#kpi{grid-template-columns:repeat(2,minmax(0,1fr))}#kpi div:nth-child(2){border-inline-end:0}#kpi div:nth-child(-n+2){border-bottom:1px solid var(--line)}header h1{font-size:30px}}
+</style>
+<p id="load" style="padding:24px 20px" role="status">Loading the site data…</p>
+<main>
+<section id="work" hidden>
+<details id="rail" open><summary>Filters</summary>
+<div><label class="lab" for="q">Search</label><input class="txt" id="q" type="search" placeholder="Site, operator or city" autocomplete="off"></div>
+<div class="pick"><label class="lab" for="fc">Country</label><input class="txt" id="fc" placeholder="All countries" autocomplete="off"><div class="pop" hidden></div><div class="tags"></div></div>
+<div class="pick"><label class="lab" for="fo">Operator</label><input class="txt" id="fo" placeholder="All operators" autocomplete="off"><div class="pop" hidden></div><div class="tags"></div></div>
+<fieldset id="fai"><legend>AI use</legend></fieldset>
+<fieldset id="fst"><legend>Status today</legend></fieldset>
+<fieldset id="fsz"><legend>Size at full build</legend></fieldset>
+<fieldset id="fpw"><legend>What powers it</legend></fieldset>
+<fieldset id="fty"><legend>Type of operator</legend></fieldset>
+<fieldset><legend>Evidence</legend><label class="chk"><input type="checkbox" id="pub">Only sites with a sourced capacity</label></fieldset>
+<button class="btn" id="reset" type="button">Clear filters</button>
+</details>
+<div>
+<div id="kpi" aria-live="polite"></div>
+<div id="mapv"><div>
+<div id="stage"><canvas id="cv" role="img" aria-label="World map of AI data centres. The Site list view holds the same data as a table."></canvas>
+<div id="tools"><span class="g"><select class="btn" id="area" aria-label="Jump to an area"></select><button class="btn" id="mg" type="button" aria-pressed="true">3D globe</button><button class="btn" id="mf" type="button" aria-pressed="false">Flat map</button><button class="btn" id="hb" type="button" aria-pressed="false">Measure a hub</button><button class="btn" id="tg" type="button">Take the tour</button></span><span id="zoom"><button class="btn" id="zi" aria-label="Zoom in">+</button><button class="btn" id="zo" aria-label="Zoom out">−</button></span></div><div id="tour" role="region" aria-label="Guided tour" hidden></div><button class="btn" id="clr" type="button" hidden>Clear filters</button><div id="tip" hidden></div></div>
+<div id="key"></div>
+<div id="time"><span style="grid-column:1/3" class="sm mut">Gigawatts running, by year</span><div id="hist"></div><button class="btn on" id="play" type="button">Play</button><output id="yo" for="yr">2026</output><input id="yr" type="range" min="2026" max="2050" value="2026" aria-label="Year"><div id="ticks"><span>2026</span><span>2032</span><span>2038</span><span>2044</span><span>2050</span></div>
+<p id="tnote" class="sm mut"></p>
+<label class="sm" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center">Shade countries by <select class="btn" id="shade"><option value="pct">AI site demand as a share of today’s electricity</option><option value="twh">AI site demand in TWh</option><option value="ci">carbon intensity of the grid</option><option value="no">nothing</option></select></label></div>
+<div id="what"><h3>What if…</h3><label for="mu">sites ran harder, or less hard? <output id="muo"></output> average use<input type="range" id="mu" min="30" max="90" step="5" value="50"></label><label for="mb">only some of the plans got built? <output id="mbo"></output> of them<input type="range" id="mb" min="0" max="100" step="5" value="100"></label></div>
+<div id="cmp" hidden></div>
+</div><aside id="side" aria-label="Details"></aside></div>
+<div id="listv" style="padding:18px 20px" hidden><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:10px"><div><h2>Site list</h2><p class="mut sm" id="lcount"></p></div><button class="btn" id="csv" type="button" hidden>Download these rows (CSV)</button></div>
+<div class="scroll"><table style="min-width:760px"><thead id="lh"></thead><tbody id="lb"></tbody></table></div><div style="display:flex;gap:8px;align-items:center;margin-top:14px"><button class="btn" id="pv">Previous</button><button class="btn" id="nx">Next</button><span class="sm mut" id="pg"></span></div></div>
+</div></section>
+
+<style>
+.page{max-width:1240px;margin:auto;padding:28px 20px 60px;display:grid;gap:44px}.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.stack2{display:grid;gap:12px;align-content:start}.ctl{display:grid;gap:18px;background:var(--soft);padding:18px;border-radius:8px}.ctl label{display:grid;font-size:14px;gap:2px}.ctl output{font-weight:600}
+.chart{width:100%;height:400px;display:block;overflow:visible}.chart text{font:14px Inter,sans-serif;fill:var(--mut)}.chart .d{fill:var(--ink);font-weight:500}.chart .g{stroke:var(--line)}
+.wrap{position:relative}.ct{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:7px 10px;border-radius:5px;white-space:nowrap;z-index:4}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.big b{font:600 44px/1 Spectral,serif;display:block}.big .hi{color:var(--op)}@media(max-width:600px){.big b{font-size:30px}.gap thead{display:none}.gap tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.gap td{border:0;padding:3px 0}.gap td:first-child{font-weight:600}.gap td:nth-child(2)::before{content:"IEA: ";color:var(--mut)}.gap td:nth-child(3)::before{content:"Here: ";color:var(--mut)}}
+.lk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.lk span{display:inline-flex;align-items:center;gap:7px}.lk i{width:20px;height:3px;border-radius:2px}
+</style>
+<section id="demv" class="page" hidden>
+<div class="stack2"><h2>AI’s electricity use more than triples by 2030. After that, forecasts part ways.</h2>
+<div class="big"><div><b>150</b><span class="sm mut">TWh used by AI-focused sites in 2025, implied by the IEA</span></div><div><b class="hi">465</b><span class="sm mut">TWh by 2030 (IEA, April 2026)</span></div><div><b>525</b><span class="sm mut">TWh by 2030, implied by the IEA’s newer outlook</span></div></div></div>
+<div class="two"><div class="stack2"><label class="sm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">Show <select class="btn" id="dc"></select></label><div id="yb" style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px"><button class="btn" id="dw" type="button" aria-pressed="false">Draw your own forecast</button><label for="my" style="display:flex;gap:8px;align-items:center">2050 <input type="range" id="my" min="0" max="3500" step="50" value="1600" style="width:150px" aria-label="Your 2050 figure in TWh"></label><button class="btn" id="dx" type="button">Erase</button><span id="myt" style="flex:1 1 260px"></span></div><div class="lk" id="dk"></div><div class="wrap"><svg class="chart" id="c1" role="img" aria-label="Line chart of AI data centre electricity demand to 2050 by scenario"></svg><div class="ct" hidden></div></div>
+<p class="sm mut">No one publishes an AI-only forecast to 2050, so these lines are derived. The IEA says AI drives about three quarters of data centre growth to 2030. That share is applied here to three forecasts for all data centres, in every year. Lines are dashed after 2030, where that is an assumption. The IEA totals stop at 2035 and are extended by cutting their growth rate 40% every five years. “Named AI sites” adds up the sites in Gavo and uses the two sliders. Its jump around 2031 comes from the opening year assumed where no date is published.</p></div>
+<div class="ctl"><h3>Named AI sites</h3><label for="ut">How hard sites run, on average <output id="uto"></output><input type="range" id="ut" min="30" max="90" step="5" value="50"></label><label for="bd">Share of planned and unfinished capacity that gets built <output id="bdo"></output><input type="range" id="bd" min="0" max="100" step="5" value="100"></label><p class="sm mut" id="pipe"></p></div></div>
+<div class="stack2"><h2>How more compute becomes more demand</h2><p>Electricity for AI grows only when compute grows faster than chips get more efficient. Move the sliders to see how sensitive the result is.</p>
+<div class="two"><div class="stack2"><div class="lk"><span><i style="background:var(--op)"></i>AI-focused sites</span><span><i style="background:var(--un)"></i>Everything else</span></div><div class="wrap"><svg class="chart" id="c2" role="img" aria-label="Area chart of electricity demand from AI and other computing"></svg><div class="ct" hidden></div></div></div>
+<div class="ctl"><label for="g1">AI compute growth a year, to 2030 <output id="g1o"></output><input type="range" id="g1" min="20" max="150" step="5" value="75"></label><label for="e1">Efficiency gain a year, to 2030 <output id="e1o"></output><input type="range" id="e1" min="0" max="80" step="5" value="40"></label><label for="g2">AI compute growth a year, by 2050 <output id="g2o"></output><input type="range" id="g2" min="0" max="60" step="2" value="12"></label><label for="e2">Efficiency gain a year, by 2050 <output id="e2o"></output><input type="range" id="e2" min="0" max="40" step="2" value="18"></label><p id="sim" class="sm"></p></div></div>
+<p class="sm mut">Starts from about 150 TWh for AI-focused sites in 2025, which the IEA expects to more than triple to about 465 TWh by 2030. The 2030 slider positions reproduce that. The 2050 ones bring the total for all data centres near BloombergNEF’s 4,627 TWh. They are assumptions, not a forecast. Rates move in a straight line between 2030 and 2050. Other computing follows the IEA to 2030, then grows 2% a year.</p></div>
+<div class="stack2"><h2>Where the AI load lands</h2><label class="sm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">Scenario <select class="btn" id="scn"></select></label><div class="scroll"><table class="num" style="min-width:560px"><thead><tr><th>Country</th><th class="r">2026 TWh</th><th class="r">2030</th><th class="r">2035</th><th class="r">2050</th><th class="r">2030 as share of today’s electricity</th></tr></thead><tbody id="ctb"></tbody></table></div><p class="sm mut">To 2035 these add up the named AI sites in each country, as announced. After 2035 they grow in line with the chosen world scenario. Countries that publish little, China above all, come out too low.</p></div>
+</section>
+
+<section id="ieav" class="page" hidden>
+<div class="stack2"><h2>What the IEA’s map leaves out, and what Gavo adds</h2><p>The IEA’s <a href="https://www.iea.org/data-and-statistics/data-tools/energy-and-ai-observatory">Energy and AI Observatory</a> has the best global totals. Its map answers a narrower question: where the big clusters are.</p></div>
+<div><table class="gap"><thead><tr><th style="width:20%">Question</th><th style="width:38%">IEA observatory map</th><th>Gavo</th></tr></thead><tbody id="gaps"></tbody></table><p class="sm mut" style="margin-top:12px">Based on the map’s own legend and source note, and on the IEA’s 2025 and 2026 reports. The IEA site blocks automated visits, so its interactive controls could not be tested for this comparison.</p></div>
+<div class="stack2"><h2>Do the announced AI sites add up to the IEA’s forecast?</h2><p>AI electricity use in 2030, from the top down and from the bottom up.</p><div class="lk"><span><i style="background:var(--op)"></i>Forecast, or sourced capacity</span><span><i style="background:var(--un)"></i>Estimated size</span></div><div id="trace"></div><p class="sm mut">Site totals use 50% average use. AI sites may run harder than that: the IEA cites a 75% average for the largest sites. Try it with the slider on the demand page.</p></div>
+<div class="stack2"><h2>What is still missing here too</h2><ul style="margin:0;padding-inline-start:20px;max-width:75ch;display:grid;gap:8px">
+<li>Metered use. Almost no operator publishes electricity by site, so every site figure is capacity multiplied by an assumed load.</li>
+<li>China. Few of its AI sites are public, so it looks far smaller here than it is.</li>
+<li>AI running inside ordinary cloud data centres. Operators do not say how much there is. You can switch on known shared sites, but their whole load is then counted, not only the AI part.</li>
+<li>State-level grids in the US. Virginia and Washington State run on very different power, but both get the national mix here.</li>
+<li>Permit-level planned projects outside the US. The US pipeline looks larger partly because it is better documented.</li>
+<li>Closures. No retirement dates are published, so sites are assumed to keep running.</li></ul></div>
+<div class="stack2"><h2>Method</h2><p id="meth"></p>
+<p><strong>Electricity per site</strong> is capacity in megawatts × 8.76 × average use. The 50% default is close to what the IEA’s own totals imply: about 500 TWh from about 120 GW. Where a source gives only IT load, 20% is added for cooling and other overheads.</p>
+<p><strong>Sizes.</strong> Where no capacity is published, a site gets a placeholder: 40 MW if built for AI, 10 MW for a public supercomputer, and 30 to 100 MW for a shared site. These are assumptions, not facts about one building.</p>
+<p><strong>Opening years.</strong> <span id="ey"></span> Large campuses fill in over several years. Announced dates often slip, and no named site has a schedule that runs to 2050. Beyond the mid-2030s, use the country shading and scenarios.</p>
+<p><strong>What powers it.</strong> A dedicated supply is shown only when a source describes one, which is <span id="pwn"></span> campuses. Everything else is labelled by the largest source on its national grid.</p></div>
+<div class="stack2"><h2>Sources</h2><ul style="margin:0;padding-inline-start:20px;display:grid;gap:6px;overflow-wrap:anywhere">
+<li>Data centers (c) Ringmast4r – Global-Data-Center-Map, <a href="https://github.com/Ringmast4r/Global-Data-Center-Map">github.com/Ringmast4r/Global-Data-Center-Map</a>. A small number of planned AI projects.</li>
+<li>Ngai, Ted. AI Data Centers: Power, Water and Who Pays. 2026. <a href="https://tedngai.github.io/datacenter-efficiency-study/">tedngai.github.io/datacenter-efficiency-study</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Campus records and notes, with changes.</li>
+<li>Epoch AI, AI data centers, <a href="https://epoch.ai/data/ai-data-centers">epoch.ai/data/ai-data-centers</a>, CC BY 4.0. Build timelines from satellite images and permits, December 2026.</li>
+<li>IEA: <a href="https://www.iea.org/files/89d1ee44-1629-4c32-bf8f-1fa02fed074c/WorldEnergyOutlook2026.pdf">World Energy Outlook 2026</a>, <a href="https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf">Key Questions on Energy and AI</a> and <a href="https://iea.blob.core.windows.net/assets/de9dea13-b07d-42c5-a398-d1b3ae17d866/EnergyandAI.pdf">Energy and AI</a>.</li>
+<li>BloombergNEF, <a href="https://about.bnef.com/insights/clean-energy/bloombergnefs-new-energy-outlook-2026-transition-to-newer-technologies-expanded-electrification-to-strengthen-nations-energy-security/">New Energy Outlook 2026</a>, Economic Transition Scenario. The 2035 point is worked out from its stated 5.4% share.</li>
+<li>Our World in Data, <a href="https://github.com/owid/energy-data">energy dataset</a> (Ember and Energy Institute). National electricity demand, mix and carbon intensity.</li>
+<li>Natural Earth and US Census Bureau borders, GeoNames places.</li></ul><p class="sm mut"><span id="when"></span></p></div>
+</section>
+<section id="updv" class="page" hidden>
+<div class="stack2"><h2>What’s new</h2><p>Gavo reads its open sources every day and records what changed. Sources do not publish something new every day, so some days nothing moves.</p><ul id="src" style="margin:0;padding-inline-start:20px"></ul></div>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>Date</th><th>Type</th><th>Site</th><th>What changed</th></tr></thead><tbody id="chg"></tbody></table></div>
+<div class="stack2"><h2>Use the data</h2><p>Gavo is free. <a href="data/gavo-ai-data-centres.csv" download>Download every site as a CSV file</a>. Reuse it with credit to Gavo and to the original sources listed on the <a href="#iea">sources page</a>.</p><p class="sm mut">To cite it:</p><p id="cited" style="background:var(--soft);padding:12px 14px;border-radius:6px"></p></div>
+<div class="stack2"><h2>Missing or wrong site?</h2><p><a href="https://github.com/Eddiektech/Gavo/issues/new">Tell us, with a link to a public source</a>. You need a free GitHub account.</p></div>
+<div class="stack2"><h2>Privacy</h2><p>Gavo has no accounts and asks for no personal details. <span id="pv0">It does not measure visits.</span></p></div>
+</section></main>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
