@@ -2,11 +2,11 @@
 
 A free, interactive map of the world's AI data centres: where they are, who runs them, how much electricity they use and what demand could look like by 2050.
 
-**Site:** https://eddiektech.github.io/Gavo/
+**Site:** https://gavo.pages.dev/
 
 ## How it stays up to date
 
-A GitHub Action runs `scripts/update.py` every day at 05:17 UTC, then publishes the `site` folder. If a source is down, shrinks sharply or changes format, that source is skipped and the last good data stays. Sites it finds but cannot place with confidence go to `scripts/review.json` for a person to check.
+A GitHub Action runs `scripts/update.py` every day at 05:17 UTC, and saves the result; Cloudflare Pages publishes the `site` folder on every change. If a source is down, shrinks sharply or changes format, that source is skipped and the last good data stays. Sites it finds but cannot place with confidence go to `scripts/review.json` for a person to check.
 
 | Source | What it gives | Terms |
 |---|---|---|

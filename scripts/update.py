@@ -22,7 +22,7 @@ def save(p, o, rows=False):
     os.replace(p + '.tmp', p)
 def get(u):
     if '://' not in u: return open(u, 'rb').read()
-    return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Gavo daily update (https://github.com/Eddiektech/Gavo)'}), timeout=90).read()
+    return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Gavo daily update (https://gavo.pages.dev)'}), timeout=90).read()
 rows = lambda b: list(csv.DictReader(io.StringIO(b.decode('utf-8-sig'))))
 num = lambda v: float(v) if v not in (None, '') else None
 norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()).strip()

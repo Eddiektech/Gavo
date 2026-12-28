@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://eddiektech.github.io/Gavo/sitemap.xml
+Sitemap: https://gavo.pages.dev/sitemap.xml
